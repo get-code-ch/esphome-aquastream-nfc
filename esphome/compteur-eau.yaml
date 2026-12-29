@@ -1,0 +1,432 @@
+# SPDX-License-Identifier: MIT
+# Lecteur NFC du compteur d'eau — LILYGO T-Energy S3 (ESP32-S3, 16 Mo flash, pile 18650)
+# Lit une fois par jour l'index que la puce NFC du compteur fige chaque soir, et l'envoie à Home Assistant.
+#
+# Cycle : réveil → pile (Wi-Fi éteint) → lecture NFC → Wi-Fi → Home Assistant → envoi → veille profonde
+# jusqu'à ${heure_lecture} h. Le compteur d'origine change d'index vers 20 h 36 en hiver, car son horloge
+# avance (sans doute 21 h 36 en été). Index du soir pas encore lu ou pas envoyé : nouvel essai toutes les
+# 30 min, trois fois au plus. Un index lu mais pas envoyé est gardé et renvoyé.
+# Pile sous ${tension_coupure} V : ni NFC ni Wi-Fi, la carte se rendort aussitôt.
+#
+# Maintenance (mise à jour par Wi-Fi, journaux) : activer input_boolean.compteur_d_eau_maintenance dans
+# Home Assistant ; la carte reste éveillée à son prochain réveil. Le désactiver la rendort.
+# Sans attendre le soir : éteindre puis rallumer la carte (interrupteur) ou appuyer sur RST.
+# Par USB, la carte endormie n'apparaît pas : la réveiller (bouton RST) juste avant de charger.
+#
+# Brochage (schéma T-Energy-S3_V1.0, dépôt Xinyuan-LilyGO/T-Energy-S3) :
+# - tension de la pile : GPIO 3, pont diviseur 1/2 ;
+# - connecteur JST-SH 4 broches dit « Qwiic » : câblé sur l'UART0 (1 GND, 2 3V3, 3 TXD = GPIO 43,
+#   4 RXD = GPIO 44). La carte Grove NFC (PN532) parle en UART par défaut : elle s'y branche sans
+#   soudure, et les journaux passent par l'USB.
+# - GPIO 2 : transistor PN2222A qui coupe la masse de la carte Grove NFC hors lecture ;
+# - aucune LED d'alimentation montée (R1 NC) : rien ne consomme en veille côté carte.
+#
+# Compilation et premier chargement par USB :
+#   esphome run compteur-eau.yaml --device /dev/ttyACM0
+# Mises à jour suivantes par Wi-Fi (maintenance active) : esphome run compteur-eau.yaml
+#
+# Projet : https://github.com/get-code-ch/esphome-aquastream-nfc (essayé avec ESPHome 2026.12.1)
+
+substitutions:
+  name: compteur-eau
+  friendly_name: Compteur d'eau
+  # Heure locale (0 à 23) de la lecture quotidienne, après le changement d'index du compteur, été comme hiver.
+  # À adapter à votre compteur : voir docs/puce-nfc.md
+  heure_lecture: "22"
+  # Pile Li-ion non protégée (NCR18650GA) : en dessous, plus de Wi-Fi pour la préserver
+  tension_coupure: "3.1"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.12.0
+  includes:
+    - planning.h
+    - veille.h
+  on_boot:
+    # Après l'initialisation de tous les composants
+    priority: -100
+    then:
+      - script.execute: cycle
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [compteur_nfc]
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+  # Journaux par l'USB intégré : l'UART0 (GPIO 43/44) sert au lecteur NFC
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    # Chiffré avec la clé de l'API ; les envois en clair sont refusés
+    encryption:
+
+wifi:
+  # Allumé par le script « cycle », après la mesure de la pile
+  enable_on_boot: false
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Par défaut, la carte est jointe par mDNS (compteur-eau.local). Si le PC ou Home Assistant est sur un autre
+  # sous-réseau, le mDNS ne passe pas : fixer l'adresse (exemple pour 192.168.1.0/24) et l'utiliser partout.
+  # manual_ip:
+  #   static_ip: 192.168.1.50
+  #   gateway: 192.168.1.1
+  #   subnet: 255.255.255.0
+  #   dns1: 192.168.1.1
+  # Point d'accès de secours si le Wi-Fi est introuvable (SSID « compteur-eau »)
+  ap:
+    password: !secret ap_password
+
+captive_portal:
+
+uart:
+  id: uart_nfc
+  tx_pin: GPIO43  # vers RX de la carte Grove NFC
+  rx_pin: GPIO44  # depuis TX de la carte Grove NFC
+  baud_rate: 115200
+
+compteur_nfc:
+  id: lecteur
+  uart_id: uart_nfc
+  broche_tx: 43
+  broche_alim: 2  # transistor PN2222A sur la masse de la carte Grove (voir docs/cablage.md)
+
+time:
+  - platform: homeassistant
+    id: heure
+    timezone: Europe/Zurich
+
+deep_sleep:
+  id: veille
+  # Seulement si le filet de sécurité agit : la durée normale est calculée par le script « endormir »
+  sleep_duration: 6h
+  # Filet de sécurité : jamais plus de 90 s éveillée, sauf en maintenance
+  run_duration: 90s
+
+button:
+  # Pour les essais, en maintenance. Chaque lecture compte comme un accès NFC dans le compteur.
+  - platform: template
+    name: Relire le compteur
+    entity_category: diagnostic
+    on_press:
+      - script.execute: lire_compteur
+      - script.wait: lire_compteur
+      - script.execute: publier_releve
+      - script.execute: publier_heure
+      # Le bouton ne s'utilise que Home Assistant connecté : l'index est donc envoyé
+      - lambda: releve_a_envoyer = false;
+
+binary_sensor:
+  - platform: homeassistant
+    id: maintenance
+    name: Maintenance
+    entity_id: input_boolean.compteur_d_eau_maintenance
+    entity_category: diagnostic
+    on_press:
+      - deep_sleep.prevent: veille
+      - logger.log: "Maintenance : la carte reste éveillée"
+    on_release:
+      - deep_sleep.allow: veille
+      # Fin de maintenance hors cycle : se rendormir
+      - if:
+          condition:
+            not:
+              script.is_running: cycle
+          then:
+            - script.execute: endormir
+
+script:
+  - id: cycle
+    then:
+      - lambda: |-
+          veille_reveils++;
+          id(cause_reveil).publish_state(veille_cause_reveil());
+      # Pile mesurée avant d'allumer la radio (mesure plus juste, et coupure possible)
+      - component.update: batterie_tension
+      - component.update: batterie_niveau
+      - if:
+          condition:
+            lambda: 'return id(batterie_tension).state < ${tension_coupure};'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Pile à %.2f V : ni NFC ni Wi-Fi, retour en veille"
+                args: ['id(batterie_tension).state']
+            # Pas de nouvel essai ce soir
+            - lambda: veille_essais = 3;
+            - script.execute: endormir
+            - script.stop: cycle
+      # Lecture avant d'allumer la radio. Inutile si l'index attend seulement d'être envoyé (nouvel essai).
+      - if:
+          condition:
+            lambda: 'return !(releve_a_envoyer && veille_essais > 0);'
+          then:
+            - script.execute: lire_compteur
+            - script.wait: lire_compteur
+      - script.execute: publier_releve
+      - wifi.enable:
+      - wait_until:
+          condition: wifi.connected
+          timeout: 20s
+      - if:
+          condition:
+            not: wifi.connected
+          then:
+            - lambda: veille_echecs_wifi++;
+            - logger.log:
+                level: WARN
+                format: "Pas de Wi-Fi après 20 s, retour en veille"
+            - script.execute: endormir
+            - script.stop: cycle
+      - lambda: id(delai_wifi).publish_state(millis() / 1000.0f);
+      - component.update: signal_wifi
+      # Home Assistant se reconnecte toutes les 15 s au plus aux appareils qui dorment
+      - wait_until:
+          condition:
+            api.connected:
+              state_subscription_only: true
+          timeout: 40s
+      - if:
+          condition:
+            not:
+              api.connected:
+                state_subscription_only: true
+          then:
+            - lambda: veille_echecs_ha++;
+            - logger.log:
+                level: WARN
+                format: "Home Assistant ne s'est pas connecté en 40 s, retour en veille"
+            - script.execute: endormir
+            - script.stop: cycle
+      - lambda: |-
+          id(delai_ha).publish_state(millis() / 1000.0f);
+          id(reveils).publish_state(veille_reveils);
+          id(echecs_wifi).publish_state(veille_echecs_wifi);
+          id(echecs_ha).publish_state(veille_echecs_ha);
+          if (veille_duree_eveil_ms > 0)
+            id(duree_eveil).publish_state(veille_duree_eveil_ms / 1000.0f);
+      # L'heure sert à calculer la prochaine veille
+      - wait_until:
+          condition:
+            time.has_time:
+          timeout: 10s
+      - script.execute: publier_heure
+      # Laisse le temps d'envoyer les mesures et de recevoir l'état de la maintenance
+      - delay: 3s
+      - if:
+          condition:
+            api.connected:
+              state_subscription_only: true
+          then:
+            - lambda: releve_a_envoyer = false;
+      - if:
+          condition:
+            binary_sensor.is_on: maintenance
+          then:
+            # on_press ne se déclenche pas quand la maintenance est déjà active au réveil : sans cette ligne,
+            # le filet de sécurité (run_duration) endormirait la carte au bout de 90 s
+            - deep_sleep.prevent: veille
+            - logger.log: "Maintenance active : pas de veille"
+          else:
+            - script.execute: endormir
+
+  - id: lire_compteur
+    then:
+      - lambda: |-
+          puce_eau::Releve releve;
+          auto resultat = id(lecteur).lire(releve);
+          // Un index ne recule jamais (compteur remplacé : couper l'alimentation pour oublier l'ancien)
+          if (resultat == puce_eau::Resultat::OK && releve.litres < releve_litres)
+            resultat = puce_eau::Resultat::DONNEES_INVALIDES;
+          if (resultat == puce_eau::Resultat::OK) {
+            releve_litres = releve.litres;
+            releve_acces = releve.acces;
+            releve_jour = planning_jour(releve.annee, releve.mois, releve.jour);
+            releve_a_envoyer = true;
+            releve_lu_ms = millis();
+            releve_heure_due = true;
+          }
+          id(etat_nfc).publish_state(puce_eau::texte_resultat(resultat));
+
+  # Publie le dernier index connu, même si la lecture du jour a échoué
+  - id: publier_releve
+    then:
+      - lambda: |-
+          if (releve_litres == 0) return;
+          id(index_eau).publish_state(releve_litres / 1000.0f);
+          id(acces_nfc).publish_state(releve_acces);
+          // La puce date l'index du jour qui commence : il clôt la veille
+          int annee, mois, jour;
+          planning_date(releve_jour - 1, annee, mois, jour);
+          char texte[16];
+          snprintf(texte, sizeof(texte), "%04d-%02d-%02d", annee, mois, jour);
+          id(jour_releve).publish_state(texte);
+
+  # Heure de la dernière lecture réussie ; à appeler une fois l'heure reçue de Home Assistant
+  - id: publier_heure
+    then:
+      - lambda: |-
+          const auto t = id(heure).utcnow();
+          if (!t.is_valid()) return;
+          if (releve_heure_due) {
+            releve_epoch = t.timestamp - (millis() - releve_lu_ms) / 1000;
+            releve_heure_due = false;
+          }
+          if (releve_epoch == 0) return;
+          const auto lu = ESPTime::from_epoch_utc(releve_epoch);
+          char texte[32];
+          snprintf(texte, sizeof(texte), "%04u-%02u-%02uT%02u:%02u:%02u+00:00", lu.year, lu.month, lu.day_of_month,
+                   lu.hour, lu.minute, lu.second);
+          id(derniere_lecture).publish_state(texte);
+
+  - id: endormir
+    then:
+      - lambda: |-
+          veille_duree_eveil_ms = millis();
+          const auto t = id(heure).now();
+          const uint32_t duree = veille_prochaine_ms(
+              t.is_valid(), planning_jour(t.year, t.month, t.day_of_month),
+              t.hour * 3600 + t.minute * 60 + t.second, ${heure_lecture} * 3600);
+          ESP_LOGI("veille", "Veille profonde pendant %u min", (unsigned) (duree / 60000));
+          id(veille).set_sleep_duration(duree);
+      - deep_sleep.enter: veille
+
+sensor:
+  - platform: template
+    id: index_eau
+    name: Index
+    icon: mdi:water
+    unit_of_measurement: m³
+    device_class: water
+    state_class: total_increasing
+    accuracy_decimals: 3
+
+  - platform: template
+    id: acces_nfc
+    name: Accès NFC
+    icon: mdi:nfc
+    accuracy_decimals: 0
+    entity_category: diagnostic
+
+  - platform: adc
+    id: batterie_tension
+    name: Tension batterie
+    pin: GPIO3
+    attenuation: 12db
+    filters:
+      - multiply: 2.0
+    accuracy_decimals: 2
+    # Mesures commandées par le script « cycle », une fois par réveil
+    update_interval: never
+    entity_category: diagnostic
+
+  - platform: template
+    id: batterie_niveau
+    name: Niveau batterie
+    unit_of_measurement: "%"
+    device_class: battery
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: never
+    entity_category: diagnostic
+    # Approximation linéaire d'une Li-ion entre 3,2 V (vide) et 4,15 V (pleine)
+    lambda: |-
+      const float v = id(batterie_tension).state;
+      if (isnan(v)) return NAN;
+      return clamp((v - 3.2f) / (4.15f - 3.2f) * 100.0f, 0.0f, 100.0f);
+
+  - platform: wifi_signal
+    id: signal_wifi
+    name: Signal Wi-Fi
+    update_interval: never
+    entity_category: diagnostic
+
+  # Mesures du cycle de veille (temps depuis le réveil)
+  - platform: template
+    id: delai_wifi
+    name: Délai connexion Wi-Fi
+    unit_of_measurement: s
+    device_class: duration
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+
+  - platform: template
+    id: delai_ha
+    name: Délai connexion Home Assistant
+    unit_of_measurement: s
+    device_class: duration
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+
+  - platform: template
+    id: duree_eveil
+    name: Durée d'éveil précédente
+    unit_of_measurement: s
+    device_class: duration
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+
+  # Compteurs depuis la dernière mise sous tension
+  - platform: template
+    id: reveils
+    name: Réveils
+    state_class: measurement
+    accuracy_decimals: 0
+    entity_category: diagnostic
+
+  - platform: template
+    id: echecs_wifi
+    name: Échecs Wi-Fi
+    state_class: measurement
+    accuracy_decimals: 0
+    entity_category: diagnostic
+
+  - platform: template
+    id: echecs_ha
+    name: Échecs Home Assistant
+    state_class: measurement
+    accuracy_decimals: 0
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: template
+    id: jour_releve
+    name: Jour relevé
+    icon: mdi:calendar
+    device_class: date
+
+  - platform: template
+    id: derniere_lecture
+    name: Dernière lecture
+    icon: mdi:clock-check-outline
+    device_class: timestamp
+
+  - platform: template
+    id: etat_nfc
+    name: Lecture NFC
+    icon: mdi:nfc
+    entity_category: diagnostic
+
+  - platform: template
+    id: cause_reveil
+    name: Cause du réveil
+    entity_category: diagnostic
+
+  - platform: version
+    name: Version ESPHome

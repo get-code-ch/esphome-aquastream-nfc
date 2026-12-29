@@ -1,0 +1,950 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -3.1,
+    "name": "Esq bloc"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -44.5,
+     9.5
+    ],
+    "through": [
+     0,
+     0
+    ],
+    "end": [
+     44.5,
+     9.5
+    ],
+    "construction": true,
+    "id": "avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      9.5
+     ],
+     [
+      36.5,
+      67.5
+     ]
+    ],
+    "construction": true,
+    "id": "droite"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     36.5,
+     67.5
+    ],
+    "through": [
+     0,
+     58.0
+    ],
+    "end": [
+     -36.5,
+     67.5
+    ],
+    "construction": true,
+    "id": "arriere"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -36.5,
+      67.5
+     ],
+     [
+      -44.5,
+      9.5
+     ]
+    ],
+    "construction": true,
+    "id": "gauche"
+   }
+  },
+  {
+   "command": "sketch.offset",
+   "params": {
+    "curves": [
+     "avant"
+    ],
+    "distance": 1.9000000000000001,
+    "side": [
+     0,
+     -30
+    ],
+    "param": "dec_bloc"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 35.3546,
+    "operation": "new",
+    "name": "Bloc",
+    "body_name": "Capot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -4.1,
+    "name": "Esq retrait"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     132.86842105263156
+    ],
+    "radius": 77.86842105263158
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 37.3546,
+    "operation": "cut",
+    "name": "Retrait",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coins avant",
+    "radius": 2.5,
+    "body": "Capot",
+    "edges": [
+     [
+      46.5756,
+      8.3572,
+      16.1273
+     ],
+     [
+      -46.5756,
+      8.3572,
+      16.1273
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coins arriere",
+    "radius": 1.5,
+    "body": "Capot",
+    "edges": [
+     [
+      38.7202,
+      65.3093,
+      16.1273
+     ],
+     [
+      -38.7202,
+      65.3093,
+      16.1273
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Bord du dessus",
+    "distance": 1.5,
+    "body": "Capot",
+    "edges": [
+     [
+      0,
+      -1.9,
+      32.2546
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Bas de la jupe",
+    "distance": 0.5,
+    "body": "Capot",
+    "edges": [
+     [
+      0,
+      -1.9,
+      -3.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -4.1,
+    "name": "Esq tete"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -44.5,
+     9.5
+    ],
+    "through": [
+     0,
+     0
+    ],
+    "end": [
+     44.5,
+     9.5
+    ],
+    "construction": true,
+    "id": "avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      9.5
+     ],
+     [
+      36.5,
+      67.5
+     ]
+    ],
+    "construction": true,
+    "id": "droite"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     36.5,
+     67.5
+    ],
+    "through": [
+     0,
+     58.0
+    ],
+    "end": [
+     -36.5,
+     67.5
+    ],
+    "construction": true,
+    "id": "arriere"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -36.5,
+      67.5
+     ],
+     [
+      -44.5,
+      9.5
+     ]
+    ],
+    "construction": true,
+    "id": "gauche"
+   }
+  },
+  {
+   "command": "sketch.offset",
+   "params": {
+    "curves": [
+     "avant"
+    ],
+    "distance": 0.3,
+    "side": [
+     0,
+     -30
+    ],
+    "param": "dec_tete"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 37.3546,
+    "operation": "new",
+    "name": "Tete",
+    "body_name": "Tete"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": 0,
+    "name": "Esq dessus"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -5.0,
+     16.608
+    ],
+    "through": [
+     30.0,
+     18.6954
+    ],
+    "end": [
+     65.8,
+     19.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      65.8,
+      19.2
+     ],
+     [
+      80.0,
+      19.2
+     ],
+     [
+      80.0,
+      37.2546
+     ],
+     [
+      -5.0,
+      37.2546
+     ],
+     [
+      -5.0,
+      16.608
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 120,
+    "operation": "cut",
+    "name": "Dessus en pente",
+    "direction": "symmetric",
+    "targets": [
+     "Tete"
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Capot",
+    "tools": [
+     "Tete"
+    ],
+    "operation": "cut",
+    "name": "Empreinte de la tete"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": 0,
+    "name": "Esq clip avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -1.1,
+      0.6
+     ],
+     [
+      -0.3,
+      0.6
+     ],
+     [
+      1.2,
+      -0.9
+     ],
+     [
+      1.2,
+      -1.4
+     ],
+     [
+      -0.3,
+      -2.9
+     ],
+     [
+      -1.1,
+      -2.9
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "origin": [
+      0,
+      108.97368421052632,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "direction": "symmetric",
+    "angle": 12.619,
+    "operation": "join",
+    "name": "Clip avant",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      38.1396,
+      55.6125,
+      0
+     ],
+     "x_dir": [
+      0.9906211292434748,
+      0.13663739713703102,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "offset": 0,
+    "name": "Esq clip droit"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.1,
+      0.6
+     ],
+     [
+      0.3,
+      0.6
+     ],
+     [
+      -1.2,
+      -0.9
+     ],
+     [
+      -1.2,
+      -1.4
+     ],
+     [
+      0.3,
+      -2.9
+     ],
+     [
+      1.1,
+      -2.9
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12.0,
+    "operation": "join",
+    "name": "Clip droit",
+    "direction": "symmetric",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      -38.1396,
+      55.6125,
+      0
+     ],
+     "x_dir": [
+      -0.9906211292434748,
+      0.13663739713703102,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "offset": 0,
+    "name": "Esq clip gauche"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.1,
+      0.6
+     ],
+     [
+      0.3,
+      0.6
+     ],
+     [
+      -1.2,
+      -0.9
+     ],
+     [
+      -1.2,
+      -1.4
+     ],
+     [
+      0.3,
+      -2.9
+     ],
+     [
+      1.1,
+      -2.9
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12.0,
+    "operation": "join",
+    "name": "Clip gauche",
+    "direction": "symmetric",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      4.438897,
+      18.025417
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0.999243219,
+      0.038897166
+     ]
+    },
+    "offset": 0,
+    "name": "Esq cavite"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -27.1,
+     1.2
+    ],
+    "p1": [
+     34.3,
+     47.2367
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.8,
+    "operation": "cut",
+    "name": "Cavite",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      3.6,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "offset": 0,
+    "name": "Esq feuillure"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.4,
+      10
+     ],
+     [
+      52.8,
+      10
+     ],
+     [
+      52.8,
+      20.9087
+     ],
+     [
+      4.4,
+      19.0247
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 63.8,
+    "operation": "cut",
+    "name": "Feuillure",
+    "direction": "symmetric",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      4.248301,
+      22.921708
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0.999243219,
+      0.038897166
+     ]
+    },
+    "offset": 0,
+    "name": "Esq Plot arriere gauche"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -24.05,
+     40.5
+    ],
+    "p1": [
+     -21.05,
+     43.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.4,
+    "operation": "join",
+    "name": "Plot arriere gauche",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      4.248301,
+      22.921708
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0.999243219,
+      0.038897166
+     ]
+    },
+    "offset": 0,
+    "name": "Esq Plot arriere droit"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -5.35,
+     40.5
+    ],
+    "p1": [
+     -2.35,
+     43.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.4,
+    "operation": "join",
+    "name": "Plot arriere droit",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      4.038256,
+      28.317622
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0.999243219,
+      0.038897166
+     ]
+    },
+    "offset": 0,
+    "name": "Esq Plot connecteur"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -17.2,
+     5.2
+    ],
+    "p1": [
+     -9.2,
+     8.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.0,
+    "operation": "join",
+    "name": "Plot connecteur",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 20.7492,
+    "name": "Esq cable"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -19.7,
+     -20
+    ],
+    "p1": [
+     -6.7,
+     8.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 9.0,
+    "operation": "cut",
+    "name": "Sortie du cable",
+    "targets": [
+     "Capot"
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Sortie du cable adoucie",
+    "distance": 0.6,
+    "body": "Capot",
+    "edges": [
+     [
+      -19.7,
+      -0.1358,
+      25.2492
+     ],
+     [
+      -6.7,
+      -1.6974,
+      25.2492
+     ],
+     [
+      -13.2,
+      -1.1114,
+      20.7492
+     ],
+     [
+      -13.2,
+      -1.1114,
+      29.7492
+     ]
+    ]
+   }
+  }
+ ]
+}

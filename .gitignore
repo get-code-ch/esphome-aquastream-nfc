@@ -1,0 +1,4 @@
+*.sc.bak
+.~*.lock
+__pycache__/
+.DS_Store

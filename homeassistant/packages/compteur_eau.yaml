@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# Package Home Assistant du lecteur du compteur d'eau. Installation : voir ../README.md
+# Contrôler les identifiants sensor.compteur_d_eau_* et remplacer l'action de notification avant l'emploi.
+
+# Activé : la carte reste éveillée à son prochain réveil (mise à jour par Wi-Fi, journaux)
+input_boolean:
+  compteur_d_eau_maintenance:
+    name: "Compteur d'eau : maintenance"
+    icon: mdi:wrench
+
+# Alerte chaque matin tant que la pile est faible ou que le relevé de la veille au soir manque
+# (pile vide : sous 3,1 V la carte n'émet plus rien, elle ne peut donc pas le signaler).
+automation:
+  - id: compteur_eau_alerte
+    alias: "Compteur d'eau : pile faible ou relevé manquant"
+    mode: single
+    triggers:
+      - trigger: time
+        at: "09:00:00"
+    variables:
+      tension: "{{ states('sensor.compteur_d_eau_tension_batterie') | float(99) }}"
+      niveau: "{{ states('sensor.compteur_d_eau_niveau_batterie') | float(0) | round(0) }}"
+      releve: "{{ states('sensor.compteur_d_eau_derniere_lecture') }}"
+      # Seuil d'alerte ; la carte s'arrête à 3,1 V (tension_coupure)
+      pile_faible: "{{ tension < 3.5 }}"
+      # « unavailable » (Home Assistant redémarré pendant la veille de la carte) n'est pas une panne
+      releve_manquant: >-
+        {{ releve == 'unknown' or (releve != 'unavailable'
+           and now() - as_datetime(releve, now()) > timedelta(hours=24)) }}
+    conditions:
+      - condition: template
+        value_template: "{{ pile_faible or releve_manquant }}"
+    actions:
+      - action: notify.mobile_app_votre_telephone  # à remplacer par votre téléphone
+        data:
+          title: "Compteur d'eau"
+          message: >-
+            {% if pile_faible %}Pile faible : {{ '%.2f' | format(tension) }} V ({{ niveau }} %). Recharger le lecteur par USB.{% endif %}
+            {% if releve_manquant %}Aucun relevé depuis plus de 24 h : vérifier la pile et le lecteur.{% endif %}
+          data:
+            tag: compteur_eau

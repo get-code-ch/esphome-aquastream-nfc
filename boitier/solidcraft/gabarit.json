@@ -1,0 +1,821 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -3.4,
+    "name": "Esq bloc"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -44.5,
+     9.5
+    ],
+    "through": [
+     0,
+     0
+    ],
+    "end": [
+     44.5,
+     9.5
+    ],
+    "construction": true,
+    "id": "avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      9.5
+     ],
+     [
+      36.5,
+      67.5
+     ]
+    ],
+    "construction": true,
+    "id": "droite"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     36.5,
+     67.5
+    ],
+    "through": [
+     0,
+     58.0
+    ],
+    "end": [
+     -36.5,
+     67.5
+    ],
+    "construction": true,
+    "id": "arriere"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -36.5,
+      67.5
+     ],
+     [
+      -44.5,
+      9.5
+     ]
+    ],
+    "construction": true,
+    "id": "gauche"
+   }
+  },
+  {
+   "command": "sketch.offset",
+   "params": {
+    "curves": [
+     "avant"
+    ],
+    "distance": 2.2,
+    "side": [
+     0,
+     -30
+    ],
+    "param": "dec_bloc"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 24.2,
+    "operation": "new",
+    "name": "Bloc",
+    "body_name": "Gabarit"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -4.4,
+    "name": "Esq fenetre"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -44.5,
+     9.5
+    ],
+    "through": [
+     0,
+     0
+    ],
+    "end": [
+     44.5,
+     9.5
+    ],
+    "construction": true,
+    "id": "avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      9.5
+     ],
+     [
+      36.5,
+      67.5
+     ]
+    ],
+    "construction": true,
+    "id": "droite"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     36.5,
+     67.5
+    ],
+    "through": [
+     0,
+     58.0
+    ],
+    "end": [
+     -36.5,
+     67.5
+    ],
+    "construction": true,
+    "id": "arriere"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -36.5,
+      67.5
+     ],
+     [
+      -44.5,
+      9.5
+     ]
+    ],
+    "construction": true,
+    "id": "gauche"
+   }
+  },
+  {
+   "command": "sketch.offset",
+   "params": {
+    "curves": [
+     "avant"
+    ],
+    "distance": 5.8,
+    "side": [
+     0,
+     30
+    ],
+    "param": "dec_fenetre"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     132.86842105263156
+    ],
+    "radius": 85.86842105263158
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 26.2,
+    "operation": "cut",
+    "name": "Fenetre",
+    "profiles": [
+     {
+      "point": [
+       0,
+       20
+      ]
+     }
+    ],
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 10.0,
+    "name": "Esq bras droit"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     24.0,
+     33.5
+    ],
+    "p1": [
+     38.98275862068966,
+     36.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.8,
+    "operation": "join",
+    "name": "Bras droit",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 10.0,
+    "name": "Esq bras avant"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     15.5,
+     4
+    ],
+    "p1": [
+     18.5,
+     28.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.8,
+    "operation": "join",
+    "name": "Bras avant",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 10.0,
+    "name": "Esq cible"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     17.0,
+     35.0
+    ],
+    "radius": 8.5
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     17.0,
+     35.0
+    ],
+    "radius": 5.5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.8,
+    "operation": "join",
+    "name": "Cible",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -4.4,
+    "name": "Esq tete"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -44.5,
+     9.5
+    ],
+    "through": [
+     0,
+     0
+    ],
+    "end": [
+     44.5,
+     9.5
+    ],
+    "construction": true,
+    "id": "avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      9.5
+     ],
+     [
+      36.5,
+      67.5
+     ]
+    ],
+    "construction": true,
+    "id": "droite"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     36.5,
+     67.5
+    ],
+    "through": [
+     0,
+     58.0
+    ],
+    "end": [
+     -36.5,
+     67.5
+    ],
+    "construction": true,
+    "id": "arriere"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -36.5,
+      67.5
+     ],
+     [
+      -44.5,
+      9.5
+     ]
+    ],
+    "construction": true,
+    "id": "gauche"
+   }
+  },
+  {
+   "command": "sketch.offset",
+   "params": {
+    "curves": [
+     "avant"
+    ],
+    "distance": 0.6,
+    "side": [
+     0,
+     -30
+    ],
+    "param": "dec_tete"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 26.2,
+    "operation": "new",
+    "name": "Tete",
+    "body_name": "Tete"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": 0,
+    "name": "Esq dessus"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -5.0,
+     16.608
+    ],
+    "through": [
+     30.0,
+     18.6954
+    ],
+    "end": [
+     65.8,
+     19.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      65.8,
+      19.2
+     ],
+     [
+      80.0,
+      19.2
+     ],
+     [
+      80.0,
+      25.8
+     ],
+     [
+      -5.0,
+      25.8
+     ],
+     [
+      -5.0,
+      16.608
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 120,
+    "operation": "cut",
+    "name": "Dessus en pente",
+    "direction": "symmetric",
+    "targets": [
+     "Tete"
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Gabarit",
+    "tools": [
+     "Tete"
+    ],
+    "operation": "cut",
+    "name": "Empreinte de la tete"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": 0,
+    "name": "Esq clip avant"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -1.4,
+      0.9
+     ],
+     [
+      -0.6,
+      0.9
+     ],
+     [
+      1.2,
+      -0.9
+     ],
+     [
+      1.2,
+      -1.4
+     ],
+     [
+      -0.6,
+      -3.2
+     ],
+     [
+      -1.4,
+      -3.2
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "origin": [
+      0,
+      108.97368421052632,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "direction": "symmetric",
+    "angle": 12.619,
+    "operation": "join",
+    "name": "Clip avant",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      38.1396,
+      55.6125,
+      0
+     ],
+     "x_dir": [
+      0.9906211292434748,
+      0.13663739713703102,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "offset": 0,
+    "name": "Esq clip droit"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.4,
+      0.9
+     ],
+     [
+      0.6,
+      0.9
+     ],
+     [
+      -1.2,
+      -0.9
+     ],
+     [
+      -1.2,
+      -1.4
+     ],
+     [
+      0.6,
+      -3.2
+     ],
+     [
+      1.4,
+      -3.2
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12.0,
+    "operation": "join",
+    "name": "Clip droit",
+    "direction": "symmetric",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      -38.1396,
+      55.6125,
+      0
+     ],
+     "x_dir": [
+      -0.9906211292434748,
+      0.13663739713703102,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "offset": 0,
+    "name": "Esq clip gauche"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.4,
+      0.9
+     ],
+     [
+      0.6,
+      0.9
+     ],
+     [
+      -1.2,
+      -0.9
+     ],
+     [
+      -1.2,
+      -1.4
+     ],
+     [
+      0.6,
+      -3.2
+     ],
+     [
+      1.4,
+      -3.2
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12.0,
+    "operation": "join",
+    "name": "Clip gauche",
+    "direction": "symmetric",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -4.4,
+    "name": "Esq retrait"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     132.86842105263156
+    ],
+    "radius": 77.86842105263158
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 26.2,
+    "operation": "cut",
+    "name": "Retrait",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 19.2,
+    "name": "Esq languette"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -7,
+     -11.2
+    ],
+    "p1": [
+     7,
+     -1.2000000000000002
+    ],
+    "radius": 2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.6,
+    "operation": "join",
+    "name": "Languette",
+    "targets": [
+     "Gabarit"
+    ]
+   }
+  }
+ ]
+}

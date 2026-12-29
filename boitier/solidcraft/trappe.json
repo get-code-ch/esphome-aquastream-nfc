@@ -1,0 +1,1198 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq plaque"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -28.1,
+     0
+    ],
+    "p1": [
+     35.3,
+     48.0367
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.2,
+    "operation": "new",
+    "name": "Plaque",
+    "body_name": "Trappe"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coin avant droit",
+    "radius": 4.5,
+    "body": "Trappe",
+    "edges": [
+     [
+      35.3,
+      0,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coins",
+    "radius": 1.5,
+    "body": "Trappe",
+    "edges": [
+     [
+      -28.1,
+      0,
+      0.6
+     ],
+     [
+      -28.1,
+      48.0367,
+      0.6
+     ],
+     [
+      35.3,
+      48.0367,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Bords",
+    "distance": 0.3,
+    "body": "Trappe",
+    "edges": [
+     [
+      0,
+      0,
+      1.2
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq bordure"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -26.9,
+     1.2
+    ],
+    "p1": [
+     34.1,
+     46.8367
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.2,
+    "operation": "new",
+    "name": "Bordure",
+    "body_name": "Bordure"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coin avant droit de la bordure",
+    "radius": 3.3,
+    "body": "Bordure",
+    "edges": [
+     [
+      34.1,
+      1.2,
+      3.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "Coins de la bordure",
+    "radius": 1.0,
+    "body": "Bordure",
+    "edges": [
+     [
+      -26.9,
+      1.2,
+      3.7
+     ],
+     [
+      -26.9,
+      46.8367,
+      3.7
+     ],
+     [
+      34.1,
+      46.8367,
+      3.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Entree de la bordure",
+    "distance": 0.4,
+    "body": "Bordure",
+    "edges": [
+     [
+      0,
+      1.2,
+      6.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 1"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -23.9,
+     1.95
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 1",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4,
+     1.95
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 2",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 3"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     24,
+     1.95
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 3",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 4"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -17.9,
+     46.0867
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 4",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 5"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     3.6,
+     46.0867
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 5",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 6"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     25.1,
+     46.0867
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 6",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 7"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -26.15,
+     19.4547
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 7",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 8"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -26.15,
+     37.7093
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 8",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 9"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     33.35,
+     19.4547
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 9",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq serrage 10"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     33.35,
+     37.7093
+    ],
+    "radius": 1.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.2,
+    "operation": "join",
+    "name": "Serrage 10",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 1.2,
+    "name": "Esq interieur"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -25.7,
+      2.4
+     ],
+     [
+      31.1,
+      2.4
+     ],
+     [
+      32.9,
+      4.2
+     ],
+     [
+      32.9,
+      45.6367
+     ],
+     [
+      -25.7,
+      45.6367
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.0,
+    "operation": "cut",
+    "name": "Interieur de la bordure",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 1.2,
+    "name": "Esq Passage de la fiche"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -20.2,
+     0.2
+    ],
+    "p1": [
+     -6.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.0,
+    "operation": "cut",
+    "name": "Passage de la fiche",
+    "targets": [
+     "Bordure"
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Trappe",
+    "tools": [
+     "Bordure"
+    ],
+    "operation": "join",
+    "name": "Bordure reunie"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq fleche"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -13.2,
+      9.7
+     ],
+     [
+      -7.2,
+      18.7
+     ],
+     [
+      -19.2,
+      18.7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.7999999999999998,
+    "operation": "join",
+    "name": "Fleche avant",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq appui gauche"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -23.25,
+     3.7
+    ],
+    "p1": [
+     -21.75,
+     43.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.2,
+    "operation": "join",
+    "name": "Appui gauche",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq appui droit"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -4.65,
+     3.7
+    ],
+    "p1": [
+     -3.15,
+     43.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.2,
+    "operation": "join",
+    "name": "Appui droit",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee antenne 00"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.4,
+      16.05
+     ],
+     [
+      5.4,
+      16.05
+     ],
+     [
+      5.4,
+      15.25
+     ],
+     [
+      0.6,
+      15.25
+     ],
+     [
+      0.6,
+      20.05
+     ],
+     [
+      1.4,
+      20.05
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.3,
+    "operation": "join",
+    "name": "Butee antenne 00",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee antenne 01"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      1.4,
+      44.75
+     ],
+     [
+      5.4,
+      44.75
+     ],
+     [
+      5.4,
+      45.55
+     ],
+     [
+      0.6,
+      45.55
+     ],
+     [
+      0.6,
+      40.75
+     ],
+     [
+      1.4,
+      40.75
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.3,
+    "operation": "join",
+    "name": "Butee antenne 01",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee antenne recul"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     26.3,
+     16.05
+    ],
+    "p1": [
+     22.3,
+     15.25
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.3,
+    "operation": "join",
+    "name": "Butee antenne reculee",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee antenne 10"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      32.6,
+      16.05
+     ],
+     [
+      32.6,
+      20.05
+     ],
+     [
+      33.4,
+      20.05
+     ],
+     [
+      33.4,
+      16.05
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.3,
+    "operation": "join",
+    "name": "Butee antenne 10",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee antenne 11"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      32.6,
+      44.75
+     ],
+     [
+      28.6,
+      44.75
+     ],
+     [
+      28.6,
+      45.55
+     ],
+     [
+      33.4,
+      45.55
+     ],
+     [
+      33.4,
+      40.75
+     ],
+     [
+      32.6,
+      40.75
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.3,
+    "operation": "join",
+    "name": "Butee antenne 11",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee carte 00"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -23.55,
+      3.4
+     ],
+     [
+      -20.55,
+      3.4
+     ],
+     [
+      -20.55,
+      2.2
+     ],
+     [
+      -24.75,
+      2.2
+     ],
+     [
+      -24.75,
+      8.4
+     ],
+     [
+      -23.55,
+      8.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.6000000000000005,
+    "operation": "join",
+    "name": "Butee carte 00",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee carte 01"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -23.55,
+      44.1
+     ],
+     [
+      -20.55,
+      44.1
+     ],
+     [
+      -20.55,
+      45.3
+     ],
+     [
+      -24.75,
+      45.3
+     ],
+     [
+      -24.75,
+      39.1
+     ],
+     [
+      -23.55,
+      39.1
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.6000000000000005,
+    "operation": "join",
+    "name": "Butee carte 01",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee carte 10"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -2.85,
+      3.4
+     ],
+     [
+      -5.85,
+      3.4
+     ],
+     [
+      -5.85,
+      2.2
+     ],
+     [
+      -1.65,
+      2.2
+     ],
+     [
+      -1.65,
+      8.4
+     ],
+     [
+      -2.85,
+      8.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.6000000000000005,
+    "operation": "join",
+    "name": "Butee carte 10",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0,
+    "name": "Esq butee carte 11"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -2.85,
+      44.1
+     ],
+     [
+      -5.85,
+      44.1
+     ],
+     [
+      -5.85,
+      45.3
+     ],
+     [
+      -1.65,
+      45.3
+     ],
+     [
+      -1.65,
+      39.1
+     ],
+     [
+      -2.85,
+      39.1
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.6000000000000005,
+    "operation": "join",
+    "name": "Butee carte 11",
+    "targets": [
+     "Trappe"
+    ]
+   }
+  }
+ ]
+}

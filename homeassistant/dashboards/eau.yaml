@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: MIT
+# Tableau de bord « Eau » (compteur d'eau lu par NFC). Contrôler les identifiants : voir ../README.md
+# Les tableaux de bord ne peuvent pas être déclarés dans un package : créer un tableau de bord vide
+# (Paramètres -> Tableaux de bord -> Ajouter), puis ⋮ -> Modifier -> ⋮ -> Éditeur de configuration brute,
+# et coller ce fichier.
+# Le compteur fige son index une fois par jour et la carte le lit à 22 h : sur le compteur d'origine, la barre
+# d'un jour va de la veille au soir à ce soir, et n'apparaît qu'après cette lecture.
+title: Eau
+views:
+  - title: Eau
+    path: eau
+    icon: mdi:water
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Consommation quotidienne
+            icon: mdi:chart-bar
+          - type: statistics-graph
+            title: 30 derniers jours (m³ par jour)
+            chart_type: bar
+            period: day
+            days_to_show: 30
+            stat_types:
+              - change
+            hide_legend: true
+            entities:
+              - entity: sensor.compteur_d_eau_index
+                name: Consommation
+            grid_options:
+              columns: full
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Totaux
+            icon: mdi:water
+          - type: statistic
+            entity: sensor.compteur_d_eau_index
+            name: Cette semaine
+            stat_type: change
+            period:
+              calendar:
+                period: week
+          - type: statistic
+            entity: sensor.compteur_d_eau_index
+            name: Ce mois
+            stat_type: change
+            period:
+              calendar:
+                period: month
+          - type: statistic
+            entity: sensor.compteur_d_eau_index
+            name: Cette année
+            stat_type: change
+            period:
+              calendar:
+                period: year
+          - type: tile
+            entity: sensor.compteur_d_eau_index
+            name: Index du compteur
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lecteur
+            icon: mdi:nfc
+          - type: tile
+            entity: sensor.compteur_d_eau_lecture_nfc
+            name: Résultat
+          - type: tile
+            entity: sensor.compteur_d_eau_derniere_lecture
+            name: Dernière lecture
+          - type: tile
+            entity: sensor.compteur_d_eau_niveau_batterie
+            name: Pile
+          - type: tile
+            entity: sensor.compteur_d_eau_tension_batterie
+            name: Tension de la pile
